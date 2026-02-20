@@ -1,0 +1,23 @@
+use miden::protocol::active_account
+use miden::protocol::native_account
+use miden::core::word
+use miden::core::sys
+
+# Define a name for the storage "drawer" where we keep the number
+const COUNTER_SLOT = word("miden::tutorials::counter")
+
+#! Inputs:  []
+#! Outputs: []
+pub proc increment_count
+    # 1. Get the current value from storage
+    push.COUNTER_SLOT[0..2] exec.active_account::get_item
+    
+    # 2. Add 1 to the value
+    add.1
+    
+    # 3. Put the new value back into storage
+    push.COUNTER_SLOT[0..2] exec.native_account::set_item
+    
+    # 4. Clean up the stack
+    exec.sys::truncate_stack
+end
